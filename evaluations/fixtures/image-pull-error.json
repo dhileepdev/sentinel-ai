@@ -1,0 +1,83 @@
+{
+  "incident_id": "66158b55-fb4c-4473-80e3-f4ec2a8a662a",
+  "collected_at": "2026-12-02T17:29:55.463613Z",
+  "cluster_context": "kind-sentinel",
+  "namespace": "sentinel-lab",
+  "pods": [
+    {
+      "name": "payment-service-85f4fb9bc6-qpnkz",
+      "namespace": "sentinel-lab",
+      "phase": "Pending",
+      "node_name": "sentinel-control-plane",
+      "containers": [
+        {
+          "name": "payment",
+          "image": "nginx:nonexistent-sentinel-tag",
+          "ready": false,
+          "restart_count": 0,
+          "state": "Waiting",
+          "reason": "ImagePullBackOff",
+          "message": "Back-off pulling image \"nginx:nonexistent-sentinel-tag\": ErrImagePull: rpc error: code = NotFound desc = failed to pull and unpack image \"docker.io/library/nginx:nonexistent-sentinel-tag\": failed to resolve reference \"docker.io/library/nginx:nonexistent-sentinel-tag\": docker.io/library/nginx:nonexistent-sentinel-tag: not found"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "resource": "Pod/payment-service-85f4fb9bc6-qpnkz",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-lab/payment-service-85f4fb9bc6-qpnkz to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "resource": "Pod/payment-service-85f4fb9bc6-qpnkz",
+      "reason": "Pulling",
+      "message": "Pulling image \"nginx:nonexistent-sentinel-tag\"",
+      "count": 5,
+      "event_type": "Normal"
+    },
+    {
+      "resource": "Pod/payment-service-85f4fb9bc6-qpnkz",
+      "reason": "Failed",
+      "message": "Failed to pull image \"nginx:nonexistent-sentinel-tag\": rpc error: code = NotFound desc = failed to pull and unpack image \"docker.io/library/nginx:nonexistent-sentinel-tag\": failed to resolve reference \"docker.io/library/nginx:nonexistent-sentinel-tag\": docker.io/library/nginx:nonexistent-sentinel-tag: not found",
+      "count": 5,
+      "event_type": "Warning"
+    },
+    {
+      "resource": "Pod/payment-service-85f4fb9bc6-qpnkz",
+      "reason": "Failed",
+      "message": "Error: ErrImagePull",
+      "count": 5,
+      "event_type": "Warning"
+    },
+    {
+      "resource": "Pod/payment-service-85f4fb9bc6-qpnkz",
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"nginx:nonexistent-sentinel-tag\"",
+      "count": 84,
+      "event_type": "Normal"
+    },
+    {
+      "resource": "Pod/payment-service-85f4fb9bc6-qpnkz",
+      "reason": "Failed",
+      "message": "Error: ImagePullBackOff",
+      "count": 84,
+      "event_type": "Warning"
+    },
+    {
+      "resource": "ReplicaSet/payment-service-85f4fb9bc6",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: payment-service-85f4fb9bc6-qpnkz",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "resource": "Deployment/payment-service",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set payment-service-85f4fb9bc6 from 0 to 1",
+      "count": 1,
+      "event_type": "Normal"
+    }
+  ]
+}
