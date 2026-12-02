@@ -1,0 +1,263 @@
+{
+  "incident_id": "8c525385-9dc5-491a-bf21-e9332940e29e",
+  "collected_at": "2026-12-02T18:01:35.852744Z",
+  "cluster_context": "kind-sentinel",
+  "namespace": "sentinel-quota",
+  "pods": [
+    {
+      "name": "checkout-service-77d979479b-t5z4g",
+      "namespace": "sentinel-quota",
+      "phase": "Running",
+      "node_name": "sentinel-control-plane",
+      "containers": [
+        {
+          "name": "checkout",
+          "image": "docker.io/library/nginx:alpine",
+          "ready": true,
+          "restart_count": 0,
+          "state": "Running",
+          "reason": null,
+          "message": null,
+          "last_termination_reason": null,
+          "last_exit_code": null
+        }
+      ],
+      "evidence_id": "b0c3b764-12e8-4bd6-87a3-e6978be2c839"
+    }
+  ],
+  "events": [
+    {
+      "resource": "Pod/checkout-service-77d979479b-t5z4g",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-quota/checkout-service-77d979479b-t5z4g to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "17a2b02d-ce32-43b9-8352-c8c757bde3d5"
+    },
+    {
+      "resource": "Pod/checkout-service-77d979479b-t5z4g",
+      "reason": "Pulling",
+      "message": "Pulling image \"nginx:alpine\"",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "7c95de1e-1c4f-452e-8678-28bbd1f811a4"
+    },
+    {
+      "resource": "Pod/checkout-service-77d979479b-t5z4g",
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"nginx:alpine\" in 8.614s (8.614s including waiting). Image size: 29069312 bytes.",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "e783edea-8462-469a-9d46-1d689e540981"
+    },
+    {
+      "resource": "Pod/checkout-service-77d979479b-t5z4g",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "b43857a2-65a7-4ff6-96c2-8cae315c4525"
+    },
+    {
+      "resource": "Pod/checkout-service-77d979479b-t5z4g",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "24679faa-50dc-4c24-857d-b0d92f398c69"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: checkout-service-77d979479b-t5z4g",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "b125e5ed-0bb2-4337-8791-2724a3cf6ddd"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-5mrdp\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "1395e676-b5cc-43b2-9533-2d3195077875"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-stnjp\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "252d7c3c-a22d-470b-9db2-c421db43b3d3"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-hpthz\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "7ed37194-8a53-4b56-8eda-69e35f50ffae"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-sv5sz\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "c9a586d9-00af-4da8-a494-443f8b14a7f9"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-cnlds\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "afd2eb8d-b180-4c3e-b0ee-906ee2eaec5f"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-xxrsf\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "69ba8421-2669-4c0b-8d25-b044850d918a"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-r6748\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "d42d669e-9c04-4dee-ade2-42070e72c81c"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-lshdx\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "06704fba-e348-4ecf-8d05-ce52cd1d880d"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "Error creating: pods \"checkout-service-77d979479b-gf9fz\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 1,
+      "event_type": "Warning",
+      "evidence_id": "13a8b393-e58e-4e2b-9ed1-8bd07ce433e3"
+    },
+    {
+      "resource": "ReplicaSet/checkout-service-77d979479b",
+      "reason": "FailedCreate",
+      "message": "(combined from similar events): Error creating: pods \"checkout-service-77d979479b-r9d6b\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m",
+      "count": 6,
+      "event_type": "Warning",
+      "evidence_id": "27e2a5f8-4adc-43a4-95ce-63befbe05457"
+    },
+    {
+      "resource": "Deployment/checkout-service",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set checkout-service-77d979479b from 0 to 3",
+      "count": 1,
+      "event_type": "Normal",
+      "evidence_id": "633d19c6-44c5-4468-811b-7de93395a645"
+    }
+  ],
+  "resources": [
+    {
+      "evidence_id": "39c556e6-d82b-430d-99d3-5aaa7e68c972",
+      "uid": "2ec63904-c88e-4569-9bba-710317c2d2aa",
+      "kind": "Deployment",
+      "name": "checkout-service",
+      "namespace": "sentinel-quota",
+      "owners": [],
+      "attributes": {
+        "desired_replicas": 3,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "updated_replicas": 1,
+        "generation": 1,
+        "observed_generation": 1,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "False",
+            "reason": "MinimumReplicasUnavailable",
+            "message": "Deployment does not have minimum availability."
+          },
+          {
+            "type": "ReplicaFailure",
+            "status": "True",
+            "reason": "FailedCreate",
+            "message": "pods \"checkout-service-77d979479b-5mrdp\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m"
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "ReplicaSetUpdated",
+            "message": "ReplicaSet \"checkout-service-77d979479b\" is progressing."
+          }
+        ],
+        "selector": {
+          "match_expressions": null,
+          "match_labels": {
+            "app": "checkout"
+          }
+        }
+      }
+    },
+    {
+      "evidence_id": "8f48a42b-7244-4f84-aae8-3ab46ea66c91",
+      "uid": "4cee776a-de64-4d19-9f88-0965ad71645c",
+      "kind": "ReplicaSet",
+      "name": "checkout-service-77d979479b",
+      "namespace": "sentinel-quota",
+      "owners": [
+        {
+          "uid": "2ec63904-c88e-4569-9bba-710317c2d2aa",
+          "kind": "Deployment",
+          "name": "checkout-service",
+          "controller": true
+        }
+      ],
+      "attributes": {
+        "desired_replicas": 3,
+        "current_replicas": 1,
+        "ready_replicas": 1,
+        "conditions": [
+          {
+            "type": "ReplicaFailure",
+            "status": "True",
+            "reason": "FailedCreate",
+            "message": "pods \"checkout-service-77d979479b-5mrdp\" is forbidden: exceeded quota: workload-quota, requested: requests.cpu=200m, used: requests.cpu=200m, limited: requests.cpu=300m"
+          }
+        ]
+      }
+    },
+    {
+      "evidence_id": "051ac22e-80db-41cd-8270-43deb44072f0",
+      "uid": "45d25544-9a1f-44ad-af00-6390acd91778",
+      "kind": "ResourceQuota",
+      "name": "workload-quota",
+      "namespace": "sentinel-quota",
+      "owners": [],
+      "attributes": {
+        "hard": {
+          "limits.cpu": "600m",
+          "limits.memory": "512Mi",
+          "pods": "5",
+          "requests.cpu": "300m",
+          "requests.memory": "256Mi"
+        },
+        "used": {
+          "limits.cpu": "300m",
+          "limits.memory": "128Mi",
+          "pods": "1",
+          "requests.cpu": "200m",
+          "requests.memory": "64Mi"
+        },
+        "scopes": []
+      }
+    }
+  ]
+}

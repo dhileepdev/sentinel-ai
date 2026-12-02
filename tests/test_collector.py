@@ -14,6 +14,10 @@ def test_empty_namespace():
     api.list_namespaced_pod.return_value.items = []
     api.list_namespaced_event.return_value.items = []
 
+    api.list_namespaced_pod.return_value.metadata = None
+
+    api.list_namespaced_event.return_value.metadata = None
+
     collector = KubernetesCollector(
         context="test-cluster",
         api=api,
@@ -28,7 +32,9 @@ def test_empty_namespace():
 
     api.list_namespaced_pod.assert_called_once_with(
         namespace="test-namespace",
-        _request_timeout=15,
+        limit=100,
+        _continue=None,
+        _request_timeout=(5, 15),
     )
 
 
@@ -60,6 +66,8 @@ def test_image_pull_failure():
     )
 
     api.list_namespaced_pod.return_value.items = [pod]
+
+    api.list_namespaced_pod.return_value.metadata = None
 
     collector = KubernetesCollector(
         context="test-cluster",

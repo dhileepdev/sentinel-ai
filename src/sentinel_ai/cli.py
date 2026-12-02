@@ -1,12 +1,11 @@
-import typer
+import logging
 
+import typer
 from kubernetes.client.exceptions import ApiException
 from kubernetes.config.config_exception import ConfigException
 from urllib3.exceptions import HTTPError
 
-from sentinel_ai.collectors.kubernetes import (
-    KubernetesCollector,
-)
+from sentinel_ai.collectors.orchestrator import EvidenceOrchestrator
 
 app = typer.Typer(
     name="sentinel",
@@ -24,14 +23,36 @@ def main():
 def collect(
     namespace: str = typer.Option(..., "--namespace", "-n"),
     context: str = typer.Option(..., "--context", "-c"),
+    include_logs: bool = typer.Option(False, "--include-logs"),
+    max_log_requests: int = typer.Option(
+        10,
+        "--max-log-requests",
+        min=0,
+        max=50,
+    ),
+    strict: bool = typer.Option(False, "--strict"),
 ):
 
-    try:
-        collector = KubernetesCollector(context=context)
+    logging.basicConfig(
+        level=logging.WARNING,
+        format="%(levelname)s %(name)s %(message)s",
+    )
 
-        evidence = collector.collect(namespace)
+    orchestrator = None
+
+    try:
+        orchestrator = EvidenceOrchestrator(context=context)
+
+        evidence = orchestrator.collect(
+            namespace=namespace,
+            include_logs=include_logs,
+            max_log_requests=max_log_requests,
+        )
 
         typer.echo(evidence.model_dump_json(indent=2))
+
+        if strict and evidence.partial:
+            raise typer.Exit(code=2)
 
     except ApiException as exc:
         typer.echo(
@@ -49,10 +70,14 @@ def collect(
 
     except HTTPError as exc:
         typer.echo(
-            "Kubernetes API connection failed",
+            "Kubernetes connection failed",
             err=True,
         )
         raise typer.Exit(code=1) from exc
+
+    finally:
+        if orchestrator is not None:
+            orchestrator.close()
 
 
 if __name__ == "__main__":

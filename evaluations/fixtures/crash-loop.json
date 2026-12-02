@@ -1,0 +1,203 @@
+{
+  "incident_id": "a3ee3344-ee67-438a-a394-e1459a62f773",
+  "collected_at": "2026-12-02T18:06:44.315732Z",
+  "cluster_context": "kind-sentinel",
+  "namespace": "sentinel-crash",
+  "pods": [
+    {
+      "evidence_id": "9bb1c528-6d75-4d1c-a4f5-8a73dd96fc61",
+      "uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "name": "payment-worker-648767d6bc-6g9d2",
+      "namespace": "sentinel-crash",
+      "phase": "Running",
+      "node_name": "sentinel-control-plane",
+      "owners": [
+        {
+          "uid": "d3490fb8-3c0d-42a0-a31e-09257eadb1cd",
+          "kind": "ReplicaSet",
+          "name": "payment-worker-648767d6bc",
+          "controller": true
+        }
+      ],
+      "labels": {
+        "app": "payment-worker",
+        "pod-template-hash": "648767d6bc"
+      },
+      "containers": [
+        {
+          "name": "worker",
+          "image": "docker.io/library/busybox:1.36",
+          "ready": false,
+          "restart_count": 4,
+          "state": "Terminated",
+          "reason": "Error",
+          "message": null,
+          "last_termination_reason": "Error",
+          "last_exit_code": 1
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "evidence_id": "c8f0a50f-a211-4fc8-86f3-5f1daf2d5be4",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-crash/payment-worker-648767d6bc-6g9d2 to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "e24f6b14-673a-47d2-8940-9ecc9cca9fd4",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "Pulling",
+      "message": "Pulling image \"busybox:1.36\"",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "2ac415f7-2f3e-4cda-801c-a8527f2d745f",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"busybox:1.36\" in 4.797s (4.797s including waiting). Image size: 1906887 bytes.",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "2edfcfd9-7b5a-4558-84ef-fc93d04dbf9d",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 5,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "7e04d30e-4f97-445b-b7d8-896f78332c0b",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 5,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "76fa3281-f297-48b2-bc42-6a57ab0a2930",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "Pulled",
+      "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+      "count": 4,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "ec41b84f-0b99-4fce-bb10-2b9b5c14074b",
+      "resource": "Pod/payment-worker-648767d6bc-6g9d2",
+      "resource_uid": "fe571e8e-8035-4089-a6b7-456cc8869957",
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container worker in pod payment-worker-648767d6bc-6g9d2_sentinel-crash(fe571e8e-8035-4089-a6b7-456cc8869957)",
+      "count": 5,
+      "event_type": "Warning"
+    },
+    {
+      "evidence_id": "e53945df-2b4e-4b5d-8dfb-3f193e383281",
+      "resource": "ReplicaSet/payment-worker-648767d6bc",
+      "resource_uid": "d3490fb8-3c0d-42a0-a31e-09257eadb1cd",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: payment-worker-648767d6bc-6g9d2",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "2980584c-cdab-4992-b57d-c032649c8d6d",
+      "resource": "Deployment/payment-worker",
+      "resource_uid": "9cba156b-4035-4ac0-bd53-45e4c84cc00f",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set payment-worker-648767d6bc from 0 to 1",
+      "count": 1,
+      "event_type": "Normal"
+    }
+  ],
+  "resources": [
+    {
+      "evidence_id": "406cd526-c69a-4bd2-b384-14705e9da7c5",
+      "uid": "9cba156b-4035-4ac0-bd53-45e4c84cc00f",
+      "kind": "Deployment",
+      "name": "payment-worker",
+      "namespace": "sentinel-crash",
+      "owners": [],
+      "attributes": {
+        "desired_replicas": 1,
+        "ready_replicas": 0,
+        "available_replicas": 0,
+        "updated_replicas": 1,
+        "generation": 1,
+        "observed_generation": 1,
+        "conditions": [
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"payment-worker-648767d6bc\" has successfully progressed."
+          },
+          {
+            "type": "Available",
+            "status": "False",
+            "reason": "MinimumReplicasUnavailable",
+            "message": "Deployment does not have minimum availability."
+          }
+        ],
+        "selector": {
+          "match_expressions": null,
+          "match_labels": {
+            "app": "payment-worker"
+          }
+        }
+      }
+    },
+    {
+      "evidence_id": "b3225d93-9ec0-4043-ba6d-d192fdb979fa",
+      "uid": "d3490fb8-3c0d-42a0-a31e-09257eadb1cd",
+      "kind": "ReplicaSet",
+      "name": "payment-worker-648767d6bc",
+      "namespace": "sentinel-crash",
+      "owners": [
+        {
+          "uid": "9cba156b-4035-4ac0-bd53-45e4c84cc00f",
+          "kind": "Deployment",
+          "name": "payment-worker",
+          "controller": true
+        }
+      ],
+      "attributes": {
+        "desired_replicas": 1,
+        "current_replicas": 1,
+        "ready_replicas": 0,
+        "conditions": []
+      }
+    }
+  ],
+  "logs": [
+    {
+      "evidence_id": "a0d9aa3e-82e3-451c-b08a-c769379389c2",
+      "namespace": "sentinel-crash",
+      "pod": "payment-worker-648767d6bc-6g9d2",
+      "container": "worker",
+      "previous": false,
+      "content": "2026-12-02T18:05:26.391790983Z Starting payment worker\n2026-12-02T18:05:26.391817901Z ERROR: DATABASE_URL is not configured\n"
+    },
+    {
+      "evidence_id": "52d24031-0583-4557-b122-38bda3168098",
+      "namespace": "sentinel-crash",
+      "pod": "payment-worker-648767d6bc-6g9d2",
+      "container": "worker",
+      "previous": true,
+      "content": "unable to retrieve container logs for containerd://cf9f05e75188624e8d9d411ddf2a7f5d8152ce830c49de664cad3b1ce70260fb"
+    }
+  ],
+  "errors": [],
+  "partial": false
+}

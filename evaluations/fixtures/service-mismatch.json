@@ -1,0 +1,195 @@
+{
+  "incident_id": "01a6dcf6-6156-4347-bdd6-e898e289d9f6",
+  "collected_at": "2026-12-02T18:08:35.983849Z",
+  "cluster_context": "kind-sentinel",
+  "namespace": "sentinel-network",
+  "pods": [
+    {
+      "evidence_id": "3c22ba5d-605c-4535-aff8-7df482ff52a2",
+      "uid": "440160f1-e1de-493d-b2be-135d25342caf",
+      "name": "order-service-687f7bfcf8-986kf",
+      "namespace": "sentinel-network",
+      "phase": "Running",
+      "node_name": "sentinel-control-plane",
+      "owners": [
+        {
+          "uid": "4b7488e0-135f-4ee6-8174-184ca01d14ba",
+          "kind": "ReplicaSet",
+          "name": "order-service-687f7bfcf8",
+          "controller": true
+        }
+      ],
+      "labels": {
+        "app": "orders",
+        "pod-template-hash": "687f7bfcf8"
+      },
+      "containers": [
+        {
+          "name": "orders",
+          "image": "docker.io/library/nginx:alpine",
+          "ready": true,
+          "restart_count": 0,
+          "state": "Running",
+          "reason": null,
+          "message": null,
+          "last_termination_reason": null,
+          "last_exit_code": null
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "evidence_id": "592093c1-436c-4e1e-a4c1-a58544b233bc",
+      "resource": "Pod/order-service-687f7bfcf8-986kf",
+      "resource_uid": "440160f1-e1de-493d-b2be-135d25342caf",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-network/order-service-687f7bfcf8-986kf to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "2a7e88f3-3c4f-49bb-a6a6-c4c7b4898fa3",
+      "resource": "Pod/order-service-687f7bfcf8-986kf",
+      "resource_uid": "440160f1-e1de-493d-b2be-135d25342caf",
+      "reason": "Pulled",
+      "message": "Container image \"nginx:alpine\" already present on machine and can be accessed by the pod",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "b621504b-c271-411f-9265-72e870b6b981",
+      "resource": "Pod/order-service-687f7bfcf8-986kf",
+      "resource_uid": "440160f1-e1de-493d-b2be-135d25342caf",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "0d810a6f-1cca-45f2-bfa8-6047947b9b66",
+      "resource": "Pod/order-service-687f7bfcf8-986kf",
+      "resource_uid": "440160f1-e1de-493d-b2be-135d25342caf",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "67317029-1983-405a-b3a4-c96a90b0caf5",
+      "resource": "ReplicaSet/order-service-687f7bfcf8",
+      "resource_uid": "4b7488e0-135f-4ee6-8174-184ca01d14ba",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: order-service-687f7bfcf8-986kf",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "174596fa-096a-496c-9a17-48266bbeeb0e",
+      "resource": "Deployment/order-service",
+      "resource_uid": "eef0d402-b40f-4d14-8b55-317baf1135a7",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set order-service-687f7bfcf8 from 0 to 1",
+      "count": 1,
+      "event_type": "Normal"
+    }
+  ],
+  "resources": [
+    {
+      "evidence_id": "6978565a-5030-497a-b19b-9d12d7928ee1",
+      "uid": "eef0d402-b40f-4d14-8b55-317baf1135a7",
+      "kind": "Deployment",
+      "name": "order-service",
+      "namespace": "sentinel-network",
+      "owners": [],
+      "attributes": {
+        "desired_replicas": 1,
+        "ready_replicas": 1,
+        "available_replicas": 1,
+        "updated_replicas": 1,
+        "generation": 1,
+        "observed_generation": 1,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability."
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"order-service-687f7bfcf8\" has successfully progressed."
+          }
+        ],
+        "selector": {
+          "match_expressions": null,
+          "match_labels": {
+            "app": "orders"
+          }
+        }
+      }
+    },
+    {
+      "evidence_id": "4d0a8c2f-4744-472a-a8c6-45c88b484b05",
+      "uid": "4b7488e0-135f-4ee6-8174-184ca01d14ba",
+      "kind": "ReplicaSet",
+      "name": "order-service-687f7bfcf8",
+      "namespace": "sentinel-network",
+      "owners": [
+        {
+          "uid": "eef0d402-b40f-4d14-8b55-317baf1135a7",
+          "kind": "Deployment",
+          "name": "order-service",
+          "controller": true
+        }
+      ],
+      "attributes": {
+        "desired_replicas": 1,
+        "current_replicas": 1,
+        "ready_replicas": 1,
+        "conditions": []
+      }
+    },
+    {
+      "evidence_id": "d4067d27-949f-431d-bba3-86f2430ce290",
+      "uid": "2bd621ff-6bf0-4e95-affd-55dadef4b440",
+      "kind": "Service",
+      "name": "order-service",
+      "namespace": "sentinel-network",
+      "owners": [],
+      "attributes": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "order"
+        },
+        "cluster_ip": "10.96.127.248",
+        "ports": [
+          {
+            "name": null,
+            "port": 80,
+            "target_port": 80,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    },
+    {
+      "evidence_id": "b8cee04c-e60c-432e-80ab-d55ddf33590d",
+      "uid": "e6b650c0-08f4-41e8-a8c0-4a7936c17c31",
+      "kind": "EndpointSlice",
+      "name": "order-service-m65np",
+      "namespace": "sentinel-network",
+      "owners": [],
+      "attributes": {
+        "service_name": "order-service",
+        "address_type": "IPv4",
+        "endpoints": []
+      }
+    }
+  ],
+  "logs": [],
+  "errors": [],
+  "partial": false
+}
