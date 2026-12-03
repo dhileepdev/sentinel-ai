@@ -1,0 +1,36 @@
+{
+  "namespace": "sentinel-observe",
+  "source": "prometheus",
+  "metrics": [
+    {
+      "evidence_id": "953b9539-6e05-4223-a82d-2cc220dc3cce",
+      "name": "request_rate",
+      "query": "sum(rate(payment_http_requests_total{namespace=\"sentinel-observe\"}[2m]))",
+      "unit": "requests/second",
+      "collected_at": "2026-12-03T16:27:47.103345Z",
+      "series": [],
+      "warnings": []
+    },
+    {
+      "evidence_id": "159eb231-2e81-4f8d-a527-b71cafabbb10",
+      "name": "error_percentage",
+      "query": "100 * (sum(rate(payment_http_requests_total{namespace=\"sentinel-observe\",status=~\"5..\"}[2m])) or vector(0)) / sum(rate(payment_http_requests_total{namespace=\"sentinel-observe\"}[2m]))",
+      "unit": "percent",
+      "collected_at": "2026-12-03T16:27:47.106829Z",
+      "series": [],
+      "warnings": []
+    },
+    {
+      "evidence_id": "102fb9f3-b6a9-4e80-9b97-31232b11e05c",
+      "name": "p95_latency",
+      "query": "histogram_quantile(0.95, sum by (le) (rate(payment_http_request_duration_seconds_bucket{namespace=\"sentinel-observe\"}[2m])))",
+      "unit": "seconds",
+      "collected_at": "2026-12-03T16:27:47.108797Z",
+      "series": [],
+      "warnings": []
+    }
+  ],
+  "errors": [],
+  "partial": false,
+  "slo_assessment": null
+}

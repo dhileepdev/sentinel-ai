@@ -1,0 +1,570 @@
+{
+  "incident_id": "89ce8639-71c0-4cbb-8c1f-4a9f270237ca",
+  "collected_at": "2026-12-03T16:26:42.673254Z",
+  "cluster_context": "kind-sentinel",
+  "namespace": "sentinel-observe",
+  "pods": [
+    {
+      "evidence_id": "8520cdd8-d014-43e9-94ae-88c1e3f24758",
+      "uid": "6f620038-10ac-4daf-868b-daf9a52e42c5",
+      "name": "load-generator",
+      "namespace": "sentinel-observe",
+      "phase": "Running",
+      "node_name": "sentinel-control-plane",
+      "owners": [],
+      "labels": {
+        "run": "load-generator"
+      },
+      "containers": [
+        {
+          "name": "load-generator",
+          "image": "docker.io/library/busybox:1.36",
+          "ready": true,
+          "restart_count": 0,
+          "state": "Running",
+          "reason": null,
+          "message": null,
+          "last_termination_reason": null,
+          "last_exit_code": null
+        }
+      ]
+    },
+    {
+      "evidence_id": "655854b3-3b12-4cb8-a6c8-d00937ec59ea",
+      "uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+      "name": "payment-api-7dbf97cb89-nqxxc",
+      "namespace": "sentinel-observe",
+      "phase": "Running",
+      "node_name": "sentinel-control-plane",
+      "owners": [
+        {
+          "uid": "897d0766-c9be-49bd-82f8-6f87334d5801",
+          "kind": "ReplicaSet",
+          "name": "payment-api-7dbf97cb89",
+          "controller": true
+        }
+      ],
+      "labels": {
+        "app": "payment-api",
+        "pod-template-hash": "7dbf97cb89"
+      },
+      "containers": [
+        {
+          "name": "payment-api",
+          "image": "docker.io/sentinel/payment-api:day3",
+          "ready": true,
+          "restart_count": 0,
+          "state": "Running",
+          "reason": null,
+          "message": null,
+          "last_termination_reason": null,
+          "last_exit_code": null
+        }
+      ]
+    },
+    {
+      "evidence_id": "8af9b0ea-2689-4daf-ad6c-20bae60ea320",
+      "uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+      "name": "payment-api-7dbf97cb89-wvgtb",
+      "namespace": "sentinel-observe",
+      "phase": "Running",
+      "node_name": "sentinel-control-plane",
+      "owners": [
+        {
+          "uid": "897d0766-c9be-49bd-82f8-6f87334d5801",
+          "kind": "ReplicaSet",
+          "name": "payment-api-7dbf97cb89",
+          "controller": true
+        }
+      ],
+      "labels": {
+        "app": "payment-api",
+        "pod-template-hash": "7dbf97cb89"
+      },
+      "containers": [
+        {
+          "name": "payment-api",
+          "image": "docker.io/sentinel/payment-api:day3",
+          "ready": true,
+          "restart_count": 0,
+          "state": "Running",
+          "reason": null,
+          "message": null,
+          "last_termination_reason": null,
+          "last_exit_code": null
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "evidence_id": "6da39e64-0ce5-4dc0-808e-bb938f820960",
+      "resource": "Pod/load-generator",
+      "resource_uid": "6f620038-10ac-4daf-868b-daf9a52e42c5",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-observe/load-generator to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "9dc4015a-362a-4f6e-8d95-e056c6a963b7",
+      "resource": "Pod/load-generator",
+      "resource_uid": "6f620038-10ac-4daf-868b-daf9a52e42c5",
+      "reason": "Pulled",
+      "message": "Container image \"busybox:1.36\" already present on machine and can be accessed by the pod",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "b4a4875a-40f1-4d98-9d80-5c7b0d72baf2",
+      "resource": "Pod/load-generator",
+      "resource_uid": "6f620038-10ac-4daf-868b-daf9a52e42c5",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "ed812a92-dc42-478c-b13f-520097fdb744",
+      "resource": "Pod/load-generator",
+      "resource_uid": "6f620038-10ac-4daf-868b-daf9a52e42c5",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "7c3c6dcd-1964-4479-bca7-9d0cac883275",
+      "resource": "Pod/payment-api-754d4dc56c-7vpjc",
+      "resource_uid": "367fe110-db88-4ed5-b02d-c172b562508b",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-observe/payment-api-754d4dc56c-7vpjc to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "ad2aad90-9663-46ac-b962-40a248fdf1e5",
+      "resource": "Pod/payment-api-754d4dc56c-7vpjc",
+      "resource_uid": "367fe110-db88-4ed5-b02d-c172b562508b",
+      "reason": "Pulled",
+      "message": "Container image \"sentinel/payment-api:day3\" already present on machine and can be accessed by the pod",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "13351fdd-bc3e-41f7-95e5-1ea824d0295a",
+      "resource": "Pod/payment-api-754d4dc56c-7vpjc",
+      "resource_uid": "367fe110-db88-4ed5-b02d-c172b562508b",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "b782e4a4-f636-4cd1-bf42-c3f28e891aff",
+      "resource": "Pod/payment-api-754d4dc56c-7vpjc",
+      "resource_uid": "367fe110-db88-4ed5-b02d-c172b562508b",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "92d78a49-4a67-4c45-9285-5ef0ab48d946",
+      "resource": "Pod/payment-api-754d4dc56c-7vpjc",
+      "resource_uid": "367fe110-db88-4ed5-b02d-c172b562508b",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.11:8080/health\": dial tcp 10.244.0.11:8080: connect: connection refused",
+      "count": 2,
+      "event_type": "Warning"
+    },
+    {
+      "evidence_id": "0962387b-82a0-492a-b1e3-4c23893e0e8a",
+      "resource": "Pod/payment-api-754d4dc56c-7vpjc",
+      "resource_uid": "367fe110-db88-4ed5-b02d-c172b562508b",
+      "reason": "Killing",
+      "message": "Stopping container payment-api",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "a180809e-51b4-4a05-ad3f-a27c6f5ed491",
+      "resource": "Pod/payment-api-754d4dc56c-rv2gh",
+      "resource_uid": "85eaee56-1e11-4638-8629-d57d42d62595",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-observe/payment-api-754d4dc56c-rv2gh to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "d223d85e-bc93-4b5b-8c90-cac09a5b75ab",
+      "resource": "Pod/payment-api-754d4dc56c-rv2gh",
+      "resource_uid": "85eaee56-1e11-4638-8629-d57d42d62595",
+      "reason": "Pulled",
+      "message": "Container image \"sentinel/payment-api:day3\" already present on machine and can be accessed by the pod",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "2a61966f-0f7b-4e4d-af16-2cb66f47c608",
+      "resource": "Pod/payment-api-754d4dc56c-rv2gh",
+      "resource_uid": "85eaee56-1e11-4638-8629-d57d42d62595",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "9a3fced9-5fb3-4912-99d7-00a526c836a2",
+      "resource": "Pod/payment-api-754d4dc56c-rv2gh",
+      "resource_uid": "85eaee56-1e11-4638-8629-d57d42d62595",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "732cfee0-1fae-4e46-bed5-cf7e3b914e9a",
+      "resource": "Pod/payment-api-754d4dc56c-rv2gh",
+      "resource_uid": "85eaee56-1e11-4638-8629-d57d42d62595",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.12:8080/health\": dial tcp 10.244.0.12:8080: connect: connection refused",
+      "count": 3,
+      "event_type": "Warning"
+    },
+    {
+      "evidence_id": "8e2c8dc2-148b-4cc5-b021-1dd77d4f2fa3",
+      "resource": "Pod/payment-api-754d4dc56c-rv2gh",
+      "resource_uid": "85eaee56-1e11-4638-8629-d57d42d62595",
+      "reason": "Killing",
+      "message": "Stopping container payment-api",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "9685c917-92e0-4c2c-bb04-da356cf6d515",
+      "resource": "ReplicaSet/payment-api-754d4dc56c",
+      "resource_uid": "50d16a1e-0022-444f-bcde-017f525e548b",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: payment-api-754d4dc56c-7vpjc",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "b428359a-9c05-4579-bf37-2378253908f8",
+      "resource": "ReplicaSet/payment-api-754d4dc56c",
+      "resource_uid": "50d16a1e-0022-444f-bcde-017f525e548b",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: payment-api-754d4dc56c-rv2gh",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "51607358-d7ac-4ba1-935a-faa51bf822ca",
+      "resource": "ReplicaSet/payment-api-754d4dc56c",
+      "resource_uid": "50d16a1e-0022-444f-bcde-017f525e548b",
+      "reason": "SuccessfulDelete",
+      "message": "Deleted pod: payment-api-754d4dc56c-7vpjc",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "ededb8c4-217b-4088-ac70-9a200d83d932",
+      "resource": "ReplicaSet/payment-api-754d4dc56c",
+      "resource_uid": "50d16a1e-0022-444f-bcde-017f525e548b",
+      "reason": "SuccessfulDelete",
+      "message": "Deleted pod: payment-api-754d4dc56c-rv2gh",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "3c9e1309-6127-43bb-9d98-275dc07515fd",
+      "resource": "Pod/payment-api-7dbf97cb89-nqxxc",
+      "resource_uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-observe/payment-api-7dbf97cb89-nqxxc to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "c60e0705-e3b8-4e9a-84c9-b1e8fbfa25db",
+      "resource": "Pod/payment-api-7dbf97cb89-nqxxc",
+      "resource_uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+      "reason": "Pulled",
+      "message": "Container image \"sentinel/payment-api:day3\" already present on machine and can be accessed by the pod",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "867f7917-081c-4ce2-887f-f5d644ecb76b",
+      "resource": "Pod/payment-api-7dbf97cb89-nqxxc",
+      "resource_uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "1a0f7d53-c602-4b92-90ae-976fd65f6e23",
+      "resource": "Pod/payment-api-7dbf97cb89-nqxxc",
+      "resource_uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "0e8af5f4-6aca-4b19-a796-629ae337ce3d",
+      "resource": "Pod/payment-api-7dbf97cb89-nqxxc",
+      "resource_uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.14:8080/health\": dial tcp 10.244.0.14:8080: connect: connection refused",
+      "count": 2,
+      "event_type": "Warning"
+    },
+    {
+      "evidence_id": "4423c29e-3eb4-455f-854c-3125df3d626b",
+      "resource": "Pod/payment-api-7dbf97cb89-wvgtb",
+      "resource_uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+      "reason": "Scheduled",
+      "message": "Successfully assigned sentinel-observe/payment-api-7dbf97cb89-wvgtb to sentinel-control-plane",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "c61cf7f4-24eb-442c-bd45-93fbbd234a3e",
+      "resource": "Pod/payment-api-7dbf97cb89-wvgtb",
+      "resource_uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+      "reason": "Pulled",
+      "message": "Container image \"sentinel/payment-api:day3\" already present on machine and can be accessed by the pod",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "fd9ff002-263b-4e0f-9671-45ca944f8d9e",
+      "resource": "Pod/payment-api-7dbf97cb89-wvgtb",
+      "resource_uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+      "reason": "Created",
+      "message": "Container created",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "fb7012c3-ca01-4652-a558-70a34673b33b",
+      "resource": "Pod/payment-api-7dbf97cb89-wvgtb",
+      "resource_uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+      "reason": "Started",
+      "message": "Container started",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "ac9d05a8-7475-4952-8b94-d56d60a10bcd",
+      "resource": "Pod/payment-api-7dbf97cb89-wvgtb",
+      "resource_uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.244.0.15:8080/health\": dial tcp 10.244.0.15:8080: connect: connection refused",
+      "count": 2,
+      "event_type": "Warning"
+    },
+    {
+      "evidence_id": "44e2bcdf-b5a2-424f-9753-9c7c20d88419",
+      "resource": "ReplicaSet/payment-api-7dbf97cb89",
+      "resource_uid": "897d0766-c9be-49bd-82f8-6f87334d5801",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: payment-api-7dbf97cb89-nqxxc",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "ab4be284-05eb-4bd0-8326-b99a69ba8959",
+      "resource": "ReplicaSet/payment-api-7dbf97cb89",
+      "resource_uid": "897d0766-c9be-49bd-82f8-6f87334d5801",
+      "reason": "SuccessfulCreate",
+      "message": "Created pod: payment-api-7dbf97cb89-wvgtb",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "83aa4ad7-82e8-446a-a067-266a9fdc1fdc",
+      "resource": "Deployment/payment-api",
+      "resource_uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set payment-api-754d4dc56c from 0 to 2",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "54523e74-e34b-4822-b14d-fa78cf3167c2",
+      "resource": "Deployment/payment-api",
+      "resource_uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set payment-api-7dbf97cb89 from 0 to 1",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "7a4271d0-913b-452f-98d1-0cd2b76d1c99",
+      "resource": "Deployment/payment-api",
+      "resource_uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down replica set payment-api-754d4dc56c from 2 to 1",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "e668fdc2-dc7a-42d1-aaba-a4beb272f6ed",
+      "resource": "Deployment/payment-api",
+      "resource_uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set payment-api-7dbf97cb89 from 1 to 2",
+      "count": 1,
+      "event_type": "Normal"
+    },
+    {
+      "evidence_id": "23fbeec3-84f5-471f-bafb-7c22786e41ff",
+      "resource": "Deployment/payment-api",
+      "resource_uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down replica set payment-api-754d4dc56c from 1 to 0",
+      "count": 1,
+      "event_type": "Normal"
+    }
+  ],
+  "resources": [
+    {
+      "evidence_id": "999f3fb0-be68-4e3e-91c4-1be0aeb56f47",
+      "uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+      "kind": "Deployment",
+      "name": "payment-api",
+      "namespace": "sentinel-observe",
+      "owners": [],
+      "attributes": {
+        "desired_replicas": 2,
+        "ready_replicas": 2,
+        "available_replicas": 2,
+        "updated_replicas": 2,
+        "generation": 2,
+        "observed_generation": 2,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability."
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"payment-api-7dbf97cb89\" has successfully progressed."
+          }
+        ],
+        "selector": {
+          "match_expressions": null,
+          "match_labels": {
+            "app": "payment-api"
+          }
+        }
+      }
+    },
+    {
+      "evidence_id": "c720e71a-bcdf-4b38-b151-1941b9c6dcb7",
+      "uid": "50d16a1e-0022-444f-bcde-017f525e548b",
+      "kind": "ReplicaSet",
+      "name": "payment-api-754d4dc56c",
+      "namespace": "sentinel-observe",
+      "owners": [
+        {
+          "uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+          "kind": "Deployment",
+          "name": "payment-api",
+          "controller": true
+        }
+      ],
+      "attributes": {
+        "desired_replicas": 0,
+        "current_replicas": 0,
+        "ready_replicas": 0,
+        "conditions": []
+      }
+    },
+    {
+      "evidence_id": "234e2707-de00-493a-9cee-928b05476291",
+      "uid": "897d0766-c9be-49bd-82f8-6f87334d5801",
+      "kind": "ReplicaSet",
+      "name": "payment-api-7dbf97cb89",
+      "namespace": "sentinel-observe",
+      "owners": [
+        {
+          "uid": "01f5f903-e37b-4bbb-a8b7-058a281a370f",
+          "kind": "Deployment",
+          "name": "payment-api",
+          "controller": true
+        }
+      ],
+      "attributes": {
+        "desired_replicas": 2,
+        "current_replicas": 2,
+        "ready_replicas": 2,
+        "conditions": []
+      }
+    },
+    {
+      "evidence_id": "0c9fd660-9327-4ba0-8f4f-177f66e3f788",
+      "uid": "ae04053d-5a8f-45b2-957f-0730a191037e",
+      "kind": "Service",
+      "name": "payment-api",
+      "namespace": "sentinel-observe",
+      "owners": [],
+      "attributes": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "payment-api"
+        },
+        "cluster_ip": "10.96.40.200",
+        "ports": [
+          {
+            "name": "http",
+            "port": 8080,
+            "target_port": "http",
+            "protocol": "TCP"
+          }
+        ]
+      }
+    },
+    {
+      "evidence_id": "45f2c3fb-5d31-48c7-9908-65b17a5fe819",
+      "uid": "497fc85e-1d9c-4f40-b1b1-16478e2a88e5",
+      "kind": "EndpointSlice",
+      "name": "payment-api-f9mxn",
+      "namespace": "sentinel-observe",
+      "owners": [],
+      "attributes": {
+        "service_name": "payment-api",
+        "address_type": "IPv4",
+        "endpoints": [
+          {
+            "addresses": [
+              "10.244.0.14"
+            ],
+            "ready": true,
+            "target_uid": "7fe1981b-9d55-4464-97e8-256b5a2e697c",
+            "target_name": "payment-api-7dbf97cb89-nqxxc"
+          },
+          {
+            "addresses": [
+              "10.244.0.15"
+            ],
+            "ready": true,
+            "target_uid": "acbb844e-4fc9-499f-8a74-56526a525ce1",
+            "target_name": "payment-api-7dbf97cb89-wvgtb"
+          }
+        ]
+      }
+    }
+  ],
+  "logs": [],
+  "errors": [],
+  "partial": false
+}

@@ -5,13 +5,18 @@ from kubernetes.client.exceptions import ApiException
 from kubernetes.config.config_exception import ConfigException
 from urllib3.exceptions import HTTPError
 
-from sentinel_ai.collectors.orchestrator import EvidenceOrchestrator
+from sentinel_ai.collectors.orchestrator import (
+    EvidenceOrchestrator,
+)
+from sentinel_ai.commands.metrics import collect_metrics
 
 app = typer.Typer(
     name="sentinel",
     help="Evidence-driven Kubernetes SRE Copilot",
     no_args_is_help=True,
 )
+
+app.command("metrics")(collect_metrics)
 
 
 @app.callback()
@@ -21,18 +26,31 @@ def main():
 
 @app.command()
 def collect(
-    namespace: str = typer.Option(..., "--namespace", "-n"),
-    context: str = typer.Option(..., "--context", "-c"),
-    include_logs: bool = typer.Option(False, "--include-logs"),
+    namespace: str = typer.Option(
+        ...,
+        "--namespace",
+        "-n",
+    ),
+    context: str = typer.Option(
+        ...,
+        "--context",
+        "-c",
+    ),
+    include_logs: bool = typer.Option(
+        False,
+        "--include-logs",
+    ),
     max_log_requests: int = typer.Option(
         10,
         "--max-log-requests",
         min=0,
         max=50,
     ),
-    strict: bool = typer.Option(False, "--strict"),
+    strict: bool = typer.Option(
+        False,
+        "--strict",
+    ),
 ):
-
     logging.basicConfig(
         level=logging.WARNING,
         format="%(levelname)s %(name)s %(message)s",

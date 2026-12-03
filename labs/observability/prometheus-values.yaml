@@ -1,0 +1,29 @@
+alertmanager:
+  enabled: false
+
+prometheus-pushgateway:
+  enabled: false
+
+prometheus-node-exporter:
+  enabled: false
+
+kube-state-metrics:
+  enabled: true
+
+server:
+  retention: "24h"
+
+  persistentVolume:
+    enabled: false
+
+  global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
