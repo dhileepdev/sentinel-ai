@@ -1,0 +1,21 @@
+{
+  "report_id": "dd3ae71d-87d7-4917-80fc-acb6a94d9526",
+  "generated_at": "2026-12-04T15:38:14.209375Z",
+  "incident_id": "a3ee3344-ee67-438a-a394-e1459a62f773",
+  "namespace": "sentinel-crash",
+  "findings": [],
+  "warnings": [
+    "Prometheus evidence not provided",
+    "No diagnostic rules matched. This does not establish system health."
+  ],
+  "evaluated_rules": [
+    "K8S001",
+    "K8S002",
+    "K8S003",
+    "K8S004",
+    "K8S005",
+    "MET001",
+    "MET002"
+  ],
+  "partial": false
+}

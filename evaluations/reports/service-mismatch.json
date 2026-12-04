@@ -1,0 +1,54 @@
+{
+  "report_id": "070e931f-5596-4cf3-973e-929545701c42",
+  "generated_at": "2026-12-04T15:38:46.904325Z",
+  "incident_id": "01a6dcf6-6156-4347-bdd6-e898e289d9f6",
+  "namespace": "sentinel-network",
+  "findings": [
+    {
+      "finding_id": "8de96b7a-7a53-4683-a422-6de96108677e",
+      "rule_id": "K8S005",
+      "title": "Service has no matching pods",
+      "description": "No collected pod labels match the Service selector {'app': 'order'}",
+      "resource": "order-service",
+      "severity": "high",
+      "finding_type": "symptom",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "d4067d27-949f-431d-bba3-86f2430ce290",
+        "b8cee04c-e60c-432e-80ab-d55ddf33590d"
+      ],
+      "alternative_explanations": [
+        "Incorrect Service selector",
+        "Workload scaled to zero",
+        "Workload not yet deployed",
+        "Pod creation failure"
+      ],
+      "recommendations": [
+        {
+          "action": "Compare Service selectors with intended workload labels",
+          "rationale": "No matching pods does not automatically prove a typo",
+          "verification_steps": [
+            "Inspect Service selector",
+            "Inspect workload pod labels",
+            "Inspect desired replicas",
+            "Verify EndpointSlices"
+          ],
+          "requires_approval": true
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Prometheus evidence not provided"
+  ],
+  "evaluated_rules": [
+    "K8S001",
+    "K8S002",
+    "K8S003",
+    "K8S004",
+    "K8S005",
+    "MET001",
+    "MET002"
+  ],
+  "partial": false
+}

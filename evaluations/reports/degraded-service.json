@@ -1,0 +1,20 @@
+{
+  "report_id": "a8da4c3b-2c8e-4fbf-b3bc-1cd415dc987b",
+  "generated_at": "2026-12-04T15:38:50.532300Z",
+  "incident_id": "89ce8639-71c0-4cbb-8c1f-4a9f270237ca",
+  "namespace": "sentinel-observe",
+  "findings": [],
+  "warnings": [
+    "No diagnostic rules matched. This does not establish system health."
+  ],
+  "evaluated_rules": [
+    "K8S001",
+    "K8S002",
+    "K8S003",
+    "K8S004",
+    "K8S005",
+    "MET001",
+    "MET002"
+  ],
+  "partial": false
+}

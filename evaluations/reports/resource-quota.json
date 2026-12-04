@@ -1,0 +1,21 @@
+{
+  "report_id": "9ac3b8b7-c5a8-4827-b5b3-6f0061df82fe",
+  "generated_at": "2026-12-04T15:37:41.581670Z",
+  "incident_id": "8c525385-9dc5-491a-bf21-e9332940e29e",
+  "namespace": "sentinel-quota",
+  "findings": [],
+  "warnings": [
+    "Prometheus evidence not provided",
+    "No diagnostic rules matched. This does not establish system health."
+  ],
+  "evaluated_rules": [
+    "K8S001",
+    "K8S002",
+    "K8S003",
+    "K8S004",
+    "K8S005",
+    "MET001",
+    "MET002"
+  ],
+  "partial": false
+}
