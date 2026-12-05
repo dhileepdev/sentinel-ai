@@ -9,6 +9,7 @@ from sentinel_ai.collectors.orchestrator import (
     EvidenceOrchestrator,
 )
 from sentinel_ai.commands.diagnose import diagnose
+from sentinel_ai.commands.llm import llm_test
 from sentinel_ai.commands.metrics import collect_metrics
 
 app = typer.Typer(
@@ -19,6 +20,7 @@ app = typer.Typer(
 
 app.command("metrics")(collect_metrics)
 app.command("diagnose")(diagnose)
+app.command("llm-test")(llm_test)
 
 
 @app.callback()
