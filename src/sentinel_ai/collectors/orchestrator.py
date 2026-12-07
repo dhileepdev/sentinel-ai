@@ -1,5 +1,6 @@
 import logging
 from collections.abc import Callable
+from functools import partial
 from typing import Any
 
 from kubernetes import client, config
@@ -192,7 +193,8 @@ class EvidenceOrchestrator:
                     result = self._safe_collect(
                         evidence,
                         f"logs:{pod.name}:{container.name}",
-                        lambda: self.logs.collect(
+                        partial(
+                            self.logs.collect,
                             pod,
                             container.name,
                             previous=previous,

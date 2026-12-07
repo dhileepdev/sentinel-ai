@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Annotated
 
 import typer
 from pydantic import ValidationError
@@ -19,18 +20,20 @@ MAX_CONTEXT_BYTES = 256_000
 
 
 def grounded_diagnose(
-    evidence_file: Path = typer.Option(
-        ...,
-        "--file",
-        "-f",
-        exists=True,
-        dir_okay=False,
-        readable=True,
-    ),
-    strict: bool = typer.Option(
-        False,
-        "--strict",
-    ),
+    evidence_file: Annotated[
+        Path,
+        typer.Option(
+            "--file",
+            "-f",
+            exists=True,
+            dir_okay=False,
+            readable=True,
+        ),
+    ],
+    strict: Annotated[
+        bool,
+        typer.Option("--strict"),
+    ] = False,
 ) -> None:
 
     gateway = None

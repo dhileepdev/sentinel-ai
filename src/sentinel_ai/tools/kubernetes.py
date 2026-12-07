@@ -70,36 +70,24 @@ class KubernetesTools:
             )
 
         except (ApiException, HTTPError) as exc:
-            raise ToolExecutionError(
-                "Deployment lookup failed"
-            ) from exc
+            raise ToolExecutionError("Deployment lookup failed") from exc
 
         metadata = deployment.metadata
         status = deployment.status
         spec = deployment.spec
 
         if metadata is None:
-            raise ToolExecutionError(
-                "Deployment metadata is missing"
-            )
+            raise ToolExecutionError("Deployment metadata is missing")
 
         if spec is None:
-            raise ToolExecutionError(
-                "Deployment specification is missing"
-            )
+            raise ToolExecutionError("Deployment specification is missing")
 
         if status is None:
-            raise ToolExecutionError(
-                "Deployment status is unavailable"
-            )
+            raise ToolExecutionError("Deployment status is unavailable")
 
         return {
             "name": metadata.name or arguments.name,
-            "desired_replicas": (
-                spec.replicas
-                if spec.replicas is not None
-                else 1
-            ),
+            "desired_replicas": (spec.replicas if spec.replicas is not None else 1),
             "ready_replicas": status.ready_replicas or 0,
             "available_replicas": status.available_replicas or 0,
             "generation": metadata.generation,

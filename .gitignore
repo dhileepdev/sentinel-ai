@@ -3,3 +3,5 @@
 !.env.example
 
 **/*.pyc
+tests/**/*.pyc
+**/.cpython-312.pyc

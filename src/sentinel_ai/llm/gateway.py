@@ -93,15 +93,11 @@ class LLMGateway:
             ceiling,
         )
 
-        if isinstance(
-            error,
-            ProviderRateLimitError,
-        ):
-            if error.retry_after is not None:
-                delay = max(
-                    delay,
-                    error.retry_after,
-                )
+        if isinstance(error, ProviderRateLimitError) and error.retry_After is not None:
+            delay = max(
+                delay,
+                error.retry_after,
+            )
 
         return delay
 

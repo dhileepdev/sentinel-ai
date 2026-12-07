@@ -173,3 +173,24 @@ def test_unexpected_handler_exception():
     assert result.status == "error"
     assert result.error_code == "unexpected_tool_error"
     assert result.observations == {}
+
+
+def test_invalid_tool_result_serialization():
+    executor, handler = setup_executor()
+
+    handler.return_value = {
+        "invalid": object(),
+    }
+
+    result = executor.execute(
+        ToolCall(
+            tool_name="list_events",
+            arguments={
+                "namespace": "sentinel-agent",
+            },
+        )
+    )
+
+    assert result.status == "error"
+    assert result.error_code == "tool_execution_failed"
+    assert result.observations == {}

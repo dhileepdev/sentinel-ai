@@ -146,6 +146,7 @@ def test_no_endpoint_slices(items):
     assert result["not_ready_endpoints"] == 0
     assert result["unknown_readiness"] == 0
 
+
 @pytest.mark.parametrize(
     "missing_field",
     ["metadata", "spec", "status"],
@@ -170,9 +171,7 @@ def test_missing_deployment_fields(missing_field):
 
     setattr(deployment, missing_field, None)
 
-    tools.apps.read_namespaced_deployment.return_value = (
-        deployment
-    )
+    tools.apps.read_namespaced_deployment.return_value = deployment
 
     with pytest.raises(ToolExecutionError):
         tools.get_deployment(
@@ -182,24 +181,23 @@ def test_missing_deployment_fields(missing_field):
             )
         )
 
+
 def test_missing_replica_counts():
     tools = make_tools()
 
-    tools.apps.read_namespaced_deployment.return_value = (
-        SimpleNamespace(
-            metadata=SimpleNamespace(
-                name="payments",
-                generation=1,
-            ),
-            spec=SimpleNamespace(
-                replicas=None,
-            ),
-            status=SimpleNamespace(
-                ready_replicas=None,
-                available_replicas=None,
-                observed_generation=None,
-            ),
-        )
+    tools.apps.read_namespaced_deployment.return_value = SimpleNamespace(
+        metadata=SimpleNamespace(
+            name="payments",
+            generation=1,
+        ),
+        spec=SimpleNamespace(
+            replicas=None,
+        ),
+        status=SimpleNamespace(
+            ready_replicas=None,
+            available_replicas=None,
+            observed_generation=None,
+        ),
     )
 
     result = tools.get_deployment(
@@ -214,24 +212,23 @@ def test_missing_replica_counts():
     assert result["available_replicas"] == 0
     assert result["observed_generation"] is None
 
+
 def test_deployment_scaled_to_zero():
     tools = make_tools()
 
-    tools.apps.read_namespaced_deployment.return_value = (
-        SimpleNamespace(
-            metadata=SimpleNamespace(
-                name="payments",
-                generation=2,
-            ),
-            spec=SimpleNamespace(
-                replicas=0,
-            ),
-            status=SimpleNamespace(
-                ready_replicas=0,
-                available_replicas=0,
-                observed_generation=2,
-            ),
-        )
+    tools.apps.read_namespaced_deployment.return_value = SimpleNamespace(
+        metadata=SimpleNamespace(
+            name="payments",
+            generation=2,
+        ),
+        spec=SimpleNamespace(
+            replicas=0,
+        ),
+        status=SimpleNamespace(
+            ready_replicas=0,
+            available_replicas=0,
+            observed_generation=2,
+        ),
     )
 
     result = tools.get_deployment(
