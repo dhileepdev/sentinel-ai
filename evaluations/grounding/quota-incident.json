@@ -1,0 +1,56 @@
+{
+  "investigation_id": "quota-incident-001",
+  "namespace": "sentinel-quota",
+  "partial": false,
+  "data_classification": "synthetic",
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "source": "kubernetes",
+      "resource": "deployment/checkout-service",
+      "observation": "Desired replicas: 3. Ready replicas: 1."
+    },
+    {
+      "evidence_id": "E002",
+      "source": "kubernetes",
+      "resource": "replicaset/checkout-service",
+      "observation": "FailedCreate: exceeded CPU requests quota."
+    },
+    {
+      "evidence_id": "E003",
+      "source": "kubernetes",
+      "resource": "resourcequota/compute-quota",
+      "observation": "CPU requests used: 1900m. Hard limit: 2000m."
+    },
+    {
+      "evidence_id": "E004",
+      "source": "kubernetes",
+      "resource": "deployment/checkout-service",
+      "observation": "CPU request per new container: 500m."
+    },
+    {
+      "evidence_id": "E005",
+      "source": "prometheus",
+      "resource": "checkout-service",
+      "observation": "HTTP 5xx response ratio: 0.12 over five minutes."
+    },
+    {
+      "evidence_id": "E006",
+      "source": "kubernetes",
+      "resource": "pod/checkout-service-ready",
+      "observation": "Container is ready. Restart count: 0."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "rule_id": "LAB_QUOTA_001",
+      "summary": "CPU request quota prevents creation of additional replicas.",
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E004"
+      ]
+    }
+  ]
+}
