@@ -13,9 +13,7 @@ from sentinel_ai.tools.kubernetes import (
 
 
 def setup_executor(max_result_bytes=16384):
-    handler = Mock(
-        return_value={"events": []}
-    )
+    handler = Mock(return_value={"events": []})
 
     registry = ToolRegistry()
 
@@ -29,12 +27,16 @@ def setup_executor(max_result_bytes=16384):
     )
 
     policy = ToolPolicy(
-        allowed_namespaces=frozenset({
-            "sentinel-agent",
-        }),
-        allowed_tools=frozenset({
-            "list_events",
-        }),
+        allowed_namespaces=frozenset(
+            {
+                "sentinel-agent",
+            }
+        ),
+        allowed_tools=frozenset(
+            {
+                "list_events",
+            }
+        ),
     )
 
     executor = ToolExecutor(
@@ -136,13 +138,9 @@ def test_unexpected_argument_denied():
 
 
 def test_result_budget():
-    executor, handler = setup_executor(
-        max_result_bytes=10
-    )
+    executor, handler = setup_executor(max_result_bytes=10)
 
-    handler.return_value = {
-        "data": "x" * 100
-    }
+    handler.return_value = {"data": "x" * 100}
 
     result = executor.execute(
         ToolCall(
@@ -157,12 +155,11 @@ def test_result_budget():
 
     assert result.observations == {}
 
+
 def test_unexpected_handler_exception():
     executor, handler = setup_executor()
 
-    handler.side_effect = TypeError(
-        "Unexpected handler failure"
-    )
+    handler.side_effect = TypeError("Unexpected handler failure")
 
     result = executor.execute(
         ToolCall(

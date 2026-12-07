@@ -1,6 +1,6 @@
 import json
-import time
 import logging
+import time
 
 from pydantic import ValidationError
 
@@ -18,8 +18,8 @@ from sentinel_ai.models.agent import (
     ToolResult,
 )
 
-
 logger = logging.getLogger(__name__)
+
 
 class ToolExecutor:
     def __init__(
@@ -27,11 +27,9 @@ class ToolExecutor:
         registry: ToolRegistry,
         policy: ToolPolicy,
         max_result_bytes: int = 16_384,
-    ):
+    ) -> None:
         if max_result_bytes <= 0:
-            raise ValueError(
-                "Result budget must be positive"
-            )
+            raise ValueError("Result budget must be positive")
 
         self.registry = registry
         self.policy = policy
@@ -46,48 +44,57 @@ class ToolExecutor:
         started = time.monotonic()
 
         def elapsed_ms() -> int:
-            return int(
-                (time.monotonic() - started) * 1000
-            )
+            return int((time.monotonic() - started) * 1000)
 
         try:
-            spec = self.registry.resolve(
-                call.tool_name
-            )
+            spec = self.registry.resolve(call.tool_name)
 
             try:
-                arguments = (
-                    spec.arguments_model
-                    .model_validate(call.arguments)
-                )
+                arguments = spec.arguments_model.model_validate(call.arguments)
 
             except ValidationError as exc:
-                raise InvalidArgumentsError(
-                    "Tool argument validation failed"
-                ) from exc
+                raise InvalidArgumentsError("Tool argument validation failed") from exc
 
             self.policy.authorize(
                 spec,
                 arguments,
             )
 
-            observations = spec.handler(
-                arguments
-            )
+            try:
+                observations = spec.handler(arguments)
 
-            serialized = json.dumps(
-                observations,
-                allow_nan=False,
-                ensure_ascii=False,
-            ).encode("utf-8")
+            except AgentError:
+                raise
 
-            if (
-                len(serialized)
-                > self.max_result_bytes
-            ):
-                raise ToolExecutionError(
-                    "Tool result exceeds byte budget"
+            except Exception:  # noqa: BLE001
+                # Intentional isolation boundary for registered tool handlers.
+                logger.error(
+                    "Unexpected tool execution failure: tool=%s",
+                    call.tool_name,
                 )
+
+                return ToolResult(
+                    call_id=call.call_id,
+                    tool_name=call.tool_name,
+                    status="error",
+                    error_code="unexpected_tool_error",
+                    duration_ms=elapsed_ms(),
+                )
+
+            try:
+                serialized = json.dumps(
+                    observations,
+                    allow_nan=False,
+                    ensure_ascii=False,
+                ).encode("utf-8")
+
+            except (TypeError, ValueError) as exc:
+                raise ToolExecutionError(
+                    "Tool returned non-serializable observations"
+                ) from exc
+
+            if len(serialized) > self.max_result_bytes:
+                raise ToolExecutionError("Tool result exceeds byte budget")
 
             return ToolResult(
                 call_id=call.call_id,
@@ -102,7 +109,6 @@ class ToolExecutor:
             UnknownToolError,
             InvalidArgumentsError,
         ) as exc:
-
             return ToolResult(
                 call_id=call.call_id,
                 tool_name=call.tool_name,
@@ -112,25 +118,10 @@ class ToolExecutor:
             )
 
         except AgentError as exc:
-
             return ToolResult(
                 call_id=call.call_id,
                 tool_name=call.tool_name,
                 status="error",
                 error_code=exc.code,
-                duration_ms=elapsed_ms(),
-            )
-
-        except Exception:
-            logger.error(
-                "Unexpected tool execution failure: tool=%s",
-                call.tool_name,
-            )
-
-            return ToolResult(
-                call_id=call.call_id,
-                tool_name=call.tool_name,
-                status="error",
-                error_code="unexpected_tool_error",
                 duration_ms=elapsed_ms(),
             )

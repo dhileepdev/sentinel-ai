@@ -12,6 +12,9 @@ from sentinel_ai.commands.diagnose import diagnose
 from sentinel_ai.commands.grounded import (
     grounded_diagnose,
 )
+from sentinel_ai.commands.investigate import (
+    investigate,
+)
 from sentinel_ai.commands.llm import llm_test
 from sentinel_ai.commands.metrics import collect_metrics
 
@@ -26,6 +29,8 @@ app.command("diagnose")(diagnose)
 app.command("llm-test")(llm_test)
 
 app.command("grounded-diagnose")(grounded_diagnose)
+
+app.command("investigate")(investigate)
 
 
 @app.callback()
