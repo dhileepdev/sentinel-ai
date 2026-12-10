@@ -5,3 +5,6 @@
 **/*.pyc
 tests/**/*.pyc
 **/.cpython-312.pyc
+
+# Sentinel local investigation state
+.sentinel/

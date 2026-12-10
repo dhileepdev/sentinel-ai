@@ -16,12 +16,20 @@ from sentinel_ai.commands.investigate import (
     investigate,
 )
 from sentinel_ai.commands.llm import llm_test
+from sentinel_ai.commands.memory import (
+    app as memory_app,
+)
 from sentinel_ai.commands.metrics import collect_metrics
 
 app = typer.Typer(
     name="sentinel",
     help="Evidence-driven Kubernetes SRE Copilot",
     no_args_is_help=True,
+)
+
+app.add_typer(
+    memory_app,
+    name="memory",
 )
 
 app.command("metrics")(collect_metrics)
